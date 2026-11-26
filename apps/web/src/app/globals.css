@@ -2456,10 +2456,12 @@ nav a:hover, .desktop-nav a:hover, .text-link:hover { color: var(--wine); }
   .hero {
     background-position: 72% center;
     background-image: 
-      linear-gradient(135deg, 
-        rgba(9, 7, 9, 0.98) 0%, 
-        rgba(9, 7, 9, 0.88) 55%, 
-        rgba(9, 7, 9, 0.55) 100%),
+      linear-gradient(90deg, 
+        rgba(9, 7, 9, 0.96) 0%, 
+        rgba(9, 7, 9, 0.91) 40%, 
+        rgba(9, 7, 9, 0.65) 62%, 
+        rgba(9, 7, 9, 0.20) 82%, 
+        rgba(9, 7, 9, 0.25) 100%),
       url('/hero_section_background.jpg');
     min-height: auto;
   }
@@ -2472,10 +2474,7 @@ nav a:hover, .desktop-nav a:hover, .text-link:hover { color: var(--wine); }
     min-height: auto;
   }
   .hero-card {
-    align-self: flex-start;
-    width: 100%;
-    max-width: 290px;
-    transform: none;
+    display: none;
   }
 }
 
@@ -2597,12 +2596,6 @@ nav a:hover, .desktop-nav a:hover, .text-link:hover { color: var(--wine); }
     margin: 0 0 45px;
     min-height: auto;
     background-position: 75% center;
-    background-image: 
-      linear-gradient(180deg, 
-        rgba(8, 6, 8, 0.96) 0%, 
-        rgba(8, 6, 8, 0.88) 50%, 
-        rgba(8, 6, 8, 0.96) 100%),
-      url('/hero_section_background.jpg');
     box-shadow: none;
     border-left: none;
     border-right: none;
@@ -2650,13 +2643,6 @@ nav a:hover, .desktop-nav a:hover, .text-link:hover { color: var(--wine); }
     justify-content: center;
     width: 100%;
     padding: 4px 0;
-  }
-  .hero-card {
-    width: 100%;
-    max-width: 100%;
-    padding: 14px 16px;
-    transform: none;
-    margin-top: 4px;
   }
   .section { padding: 50px 20px; }
   .svc-section { padding: 48px 20px; }
@@ -6761,9 +6747,11 @@ nav a:hover, .desktop-nav a:hover, .text-link:hover { color: var(--wine); }
 
 @media (max-width: 720px) {
   .home-carousel-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    gap: 12px;
+  }
+  .home-carousel-eyebrow {
+    margin-bottom: 0;
   }
   .home-carousel-card {
     flex: 0 0 85%;
@@ -6830,6 +6818,7 @@ nav a:hover, .desktop-nav a:hover, .text-link:hover { color: var(--wine); }
 
 .breadcrumb-separator {
   color: #aaaaaa;
+  -webkit-user-select: none;
   user-select: none;
   font-size: 12px;
 }
