@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroSection } from "@/components/hero-section";
+import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -9,29 +10,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/faq",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Frequently Asked Questions | Kobby's Intertech Services",
     description:
       "Get answers to common questions about our technical services, service areas in Greater Accra and the Ashanti Region, site visit arrangements, and quotations.",
     url: "/faq",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Frequently Asked Questions - Kobby's Intertech Services Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Frequently Asked Questions | Kobby's Intertech Services",
-    description:
-      "Get answers to common questions about our technical services, service areas in Greater Accra and the Ashanti Region, site visit arrangements, and quotations.",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "Frequently Asked Questions - Kobby's Intertech Services Ghana",
+  }),
 };
 
 const FAQ_ITEMS = [

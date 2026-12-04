@@ -5,6 +5,7 @@ import { getApiBaseUrl } from "@/lib/api-url";
 import { HomeGalleryCarousel } from "@/components/home-gallery-carousel";
 import { JsonLd } from "@/components/json-ld";
 import { getOrganizationAndWebsiteSchema } from "@/lib/schema";
+import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
@@ -15,30 +16,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Kobby's Intertech Services | Technology, Security & Connectivity in Ghana",
     description:
       "Professional CCTV installation, fibre internet, computer networking, satellite TV, electrical works, and GPS tracking for properties and businesses in Accra and across Ghana.",
     url: "/",
-    siteName: "Kobby's Intertech Services",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Kobby's Intertech Services Technology and Security Systems in Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Kobby's Intertech Services | Technology, Security & Connectivity in Ghana",
-    description:
-      "Professional CCTV installation, fibre internet, computer networking, satellite TV, electrical works, and GPS tracking for properties and businesses in Accra and across Ghana.",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "Kobby's Intertech Services Technology and Security Systems in Ghana",
+  }),
 };
 
 async function getGalleryPhotos() {

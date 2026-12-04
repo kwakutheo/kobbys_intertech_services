@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/hero-section";
 import Link from "next/link";
+import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -9,29 +10,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Privacy Policy | Kobby's Intertech Services",
     description:
       "Read how Kobby's Intertech Services collects, uses, and safeguards personal and property information under Ghana's Data Protection Act, 2012 (Act 843).",
     url: "/privacy",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Privacy Policy - Kobby's Intertech Services Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Privacy Policy | Kobby's Intertech Services",
-    description:
-      "Read how Kobby's Intertech Services collects, uses, and safeguards personal and property information under Ghana's Data Protection Act, 2012 (Act 843).",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "Privacy Policy - Kobby's Intertech Services Ghana",
+  }),
 };
 
 const PRIVACY_SECTIONS = [

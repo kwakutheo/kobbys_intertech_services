@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { services } from "@/data/site";
 import { HeroSection } from "@/components/hero-section";
+import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Technical & Technology Services",
@@ -10,29 +11,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/services",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Technical & Technology Services | Kobby's Intertech Services",
     description:
       "Explore our six core services in Ghana: CCTV security, fibre & satellite internet, enterprise networking, satellite TV, electrical installations, and GPS vehicle tracking.",
     url: "/services",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Services by Kobby's Intertech Services Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Technical & Technology Services | Kobby's Intertech Services",
-    description:
-      "Explore our six core services in Ghana: CCTV security, fibre & satellite internet, enterprise networking, satellite TV, electrical installations, and GPS vehicle tracking.",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "Services by Kobby's Intertech Services Ghana",
+  }),
 };
 
 export default function ServicesPage() {

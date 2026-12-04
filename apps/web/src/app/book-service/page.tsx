@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HeroSection } from "@/components/hero-section";
+import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Book a Service Technician",
@@ -9,29 +10,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/book-service",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Book a Service Technician | Kobby's Intertech Services",
     description:
       "Schedule an on-site technical inspection, repair, or new installation for CCTV, internet, networking, satellite, or electrical works in Ghana.",
     url: "/book-service",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Book a Service Technician - Kobby's Intertech Services Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Book a Service Technician | Kobby's Intertech Services",
-    description:
-      "Schedule an on-site technical inspection, repair, or new installation for CCTV, internet, networking, satellite, or electrical works in Ghana.",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "Book a Service Technician - Kobby's Intertech Services Ghana",
+  }),
 };
 
 export default async function BookServicePage({

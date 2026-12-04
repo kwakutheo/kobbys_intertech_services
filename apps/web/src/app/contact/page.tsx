@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/hero-section";
 import { ContactHub } from "@/components/contact-hub";
+import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -9,29 +10,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/contact",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Contact Us | Kobby's Intertech Services",
     description:
       "Get in touch with Kobby's Intertech Services in Achimota, Accra. Call or WhatsApp +233 24 348 7160 for technical inquiries, site visits, and project consultations in Ghana.",
     url: "/contact",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Contact Kobby's Intertech Services in Achimota, Accra, Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact Us | Kobby's Intertech Services",
-    description:
-      "Get in touch with Kobby's Intertech Services in Achimota, Accra. Call or WhatsApp +233 24 348 7160 for technical inquiries, site visits, and project consultations in Ghana.",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "Contact Kobby's Intertech Services in Achimota, Accra, Ghana",
+  }),
 };
 
 export default function ContactPage() {

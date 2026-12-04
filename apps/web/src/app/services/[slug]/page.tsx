@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/hero-section";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { getServiceSchema, getServiceBreadcrumbSchema } from "@/lib/schema";
+import { buildSocialMetadata, getServiceOgImage } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
@@ -23,33 +24,21 @@ export async function generateMetadata({
       title: "Service Not Found",
     };
   }
+  const ogImage = getServiceOgImage(slug);
   return {
     title: service.name,
     description: service.summary,
     alternates: {
       canonical: `/services/${slug}`,
     },
-    openGraph: {
+    ...buildSocialMetadata({
       title: `${service.name} | Kobby's Intertech Services`,
       description: service.summary,
       url: `/services/${slug}`,
+      image: ogImage,
+      imageAlt: `${service.name} installation by Kobby's Intertech Services in Ghana`,
       type: "article",
-      locale: "en_GH",
-      images: [
-        {
-          url: service.image,
-          width: 1200,
-          height: 630,
-          alt: `${service.name} installation by Kobby's Intertech Services in Ghana`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${service.name} | Kobby's Intertech Services`,
-      description: service.summary,
-      images: [service.image],
-    },
+    }),
   };
 }
 

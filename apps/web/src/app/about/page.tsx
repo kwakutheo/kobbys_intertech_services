@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroSection } from "@/components/hero-section";
+import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -9,29 +10,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/about",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "About Us | Kobby's Intertech Services",
     description:
       "Learn about Kobby's Intertech Services, based in Achimota, Accra. We deliver dependable technology, CCTV security, networking, and electrical solutions across Ghana.",
     url: "/about",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "About Kobby's Intertech Services Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Us | Kobby's Intertech Services",
-    description:
-      "Learn about Kobby's Intertech Services, based in Achimota, Accra. We deliver dependable technology, CCTV security, networking, and electrical solutions across Ghana.",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "About Kobby's Intertech Services Ghana",
+  }),
 };
 
 const COMPANY_VALUES = [

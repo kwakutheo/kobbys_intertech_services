@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { HeroSection } from '@/components/hero-section';
 import { getApiBaseUrl } from '@/lib/api-url';
+import { buildSocialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Project Installation Gallery",
@@ -10,29 +11,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/gallery",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Project Installation Gallery | Kobby's Intertech Services",
     description:
       "Browse on-site photographs of our CCTV, fibre optics, networking, satellite TV, and electrical installations completed across Greater Accra and other regions.",
     url: "/gallery",
-    type: "website",
-    locale: "en_GH",
-    images: [
-      {
-        url: "/hero_section_background.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Kobby's Intertech Services Project Gallery Ghana",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Project Installation Gallery | Kobby's Intertech Services",
-    description:
-      "Browse on-site photographs of our CCTV, fibre optics, networking, satellite TV, and electrical installations completed across Greater Accra and other regions.",
-    images: ["/hero_section_background.jpg"],
-  },
+    imageAlt: "Kobby's Intertech Services Project Gallery Ghana",
+  }),
 };
 
 import { PublicGalleryView, type PublicPhoto } from '@/components/public-gallery-view';
