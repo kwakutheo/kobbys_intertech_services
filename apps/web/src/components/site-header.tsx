@@ -136,9 +136,7 @@ export function SiteHeader() {
           onClick={toggleMenu}
         >
           <span className="hamburger-icon" aria-hidden="true">
-            <span className="hamburger-bar bar-top" />
-            <span className="hamburger-bar bar-mid" />
-            <span className="hamburger-bar bar-bot" />
+            {menuOpen ? "✕" : "☰"}
           </span>
         </button>
       </div>
